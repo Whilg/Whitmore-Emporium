@@ -1,0 +1,128 @@
+.checkout-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    color: #fff;
+    padding: 0 20px;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.payment-section {
+    flex: 2;
+    background-color: #1a1a1a;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.row .form-group {
+    flex: 1;
+}
+
+label {
+    margin-bottom: 8px;
+    color: #aaa;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input, select {
+    padding: 15px;
+    background-color: #0f0f0f;
+    border: 1px solid #333;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #8b0000;
+}
+
+.btn-pay {
+    width: 100%;
+    padding: 18px;
+    margin-top: 20px;
+    background-color: #8b0000;
+    color: #fff;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.btn-pay:hover:not([disabled]) {
+    background-color: #a80000;
+}
+
+.btn-pay:disabled {
+    background-color: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.summary-section {
+    flex: 1;
+    background-color: #0f0f0f;
+    padding: 30px;
+    border-radius: 8px;
+    border-top: 4px solid #8b0000;
+    position: sticky;
+    top: 100px;
+}
+
+.summary-items p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.summary-items span {
+    font-weight: bold;
+    color: #fff;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 20px 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-total h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.rem;
+}

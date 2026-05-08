@@ -1,0 +1,200 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0f0f0f;
+    padding: 15px 40px;
+    border-bottom: 3px solid #8b0000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    cursor: pointer;
+}
+
+.nav-brand h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+.nav-brand span {
+    color: #8b0000;
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.greeting {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.greeting strong {
+    color: #8b0000;
+}
+
+.btn-login, .btn-logout {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 8px 20px;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-logout {
+    border-color: #8b0000;
+    color: #8b0000;
+}
+
+.btn-login:hover {
+    background-color: #ffffff;
+    color: #0f0f0f;
+}
+
+.btn-logout:hover {
+    background-color: #8b0000;
+    color: #ffffff;
+}
+
+.cart-badge {
+    background-color: #8b0000;
+    color: #ffffff;
+    border-radius: 35%;
+    border: 1px solid #8b0000;
+    font-size: 0.75rem;
+}
+
+.user-dropdown-container {
+    position: relative;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.nav-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #8b0000;
+    object-fit: cover;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-top: 3px solid #8b0000;
+    border-radius: 0 0 8px 8px;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+    padding: 10px 0;
+    overflow: hidden;
+}
+
+.dropdown-menu a:hover {
+    background-color: #2c2c2c;
+    color: #fff;
+}
+
+.dropdown-menu a, .dropdown-menu button {
+    padding: 15px 20px;
+    text-align: left;
+    color: #ccc;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.dropdown-menu a:hover, .dropdown-menu button:hover {
+    background-color: #2c2c2c;
+    color: #fff;
+}
+
+.dropdown-menu a, 
+.dropdown-menu .btn-logout-dropdown {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    color: #eee;
+    text-decoration: none;
+    font-size: 0.95rem;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'Lato', sans-serif;
+}
+
+.dropdown-menu hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #333;
+}
+
+.btn-logout-dropdow {
+    color: #ff4c4c !important; /* O botão de sair fica em vermelho alerta */
+}
+
+.dropdown-menu .btn-logout-dropdown {
+    color: #ff4c4c;
+    border-top: 1px solid #333;
+    margin-top: 5px;
+}
+
+.dropdown-menu .btn-logout-dropdow:hover {
+    background-color: #8b0000;
+    color: #fff;
+}

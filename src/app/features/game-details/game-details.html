@@ -1,0 +1,35 @@
+@if (game()) {
+    <div class="details-container">
+        <div class="details-header">
+            <img [src]="game()?.imageUrl" [alt]="game()?.title">
+
+            <div class="main-info">
+                <h1>{{ game()?.title }}</h1>
+                <span class="category">{{ game()?.category }}</span>
+                <p class="description">{{ game()?.description }}</p>
+                <span class="price">R$ {{ game()?.price }}</span>
+                <button class="btn-buy" (click)="buyGame()">Adicionar ao Carrinho</button>
+                @if (authService.currentUser()) {
+                    <button class="btn-wishlist" [class.active]="isInWishlist()" (click)="toggleWishlist()">
+                        {{ isInWishlist() ? '♥ Na Lista de Desejos' : '♡ Adicionar aos Desejos' }}
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="specs">
+            <h3>Especificações Técnicas</h3>
+            <ul>
+                <li><strong>Desenvolvedora:</strong> {{ game()?.developer }} </li>
+                <li><strong>Distribuidora:</strong> {{ game()?.publisher }} </li>
+                <li><strong>Mínimo:</strong> {{ game()?.requirements?.minimum }}</li>
+                <li><strong>Recomendado:</strong> {{ game()?.requirements?.recommended }}</li>
+            </ul>
+        </div>
+    </div>
+}   @else {
+    <div class="not-found">
+        <h2>Jogo não encontrado em nosso Emporium</h2>
+        <button routerLink="/">Voltar para a Home</button>
+    </div>
+}

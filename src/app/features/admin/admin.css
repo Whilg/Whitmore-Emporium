@@ -1,0 +1,123 @@
+.admin-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    border-top: 4px solid #8b0000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: #fff;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.row .form-group {
+    flex: 1;
+}
+
+label {
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+input, textarea {
+    padding: 15px;
+    background-color: #0f0f0f;
+    border: 1px solid #333;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #8b0000;
+    background-color: #151515;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.specs-box {
+    background-color: #111;
+    padding: 25px;
+    border-radius: 6px;
+    border-left: 3px solid #8b0000;
+    margin: 30px 0;
+}
+
+.specs-box .form-group {
+    align-items: center;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+.specs-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.specs-box label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #8b0000;
+    font-size: 1.1rem;
+}
+
+.specs-box textarea {
+    width: 100%;
+    max-width: 500px;
+    text-align: left;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 18px;
+    background-color: #8b0000;
+    color: #fff;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover:not([disabled]) {
+    background-color: #a80000;
+}
+
+button[type="submit"]:disabled {
+    background-color: #333;
+    color: #666;
+    cursor: not-allowed;
+}

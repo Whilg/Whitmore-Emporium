@@ -1,0 +1,133 @@
+.details-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.details-header {
+    display: flex;
+    gap: 50px;
+    background-color: #1a1a1a;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 40px;
+}
+
+.details-header img {
+    flex: 1;
+    max-width: 500px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+.main-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-info h1 {
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+    color: #fff;
+}
+
+.category {
+    color: #8b0000;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.description {
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.price {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-buy {
+    flex: 2;
+    background-color: #8b0000;
+    color: #fff;
+    border: none;
+    padding: 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-buy:hover {
+    background-color: #a80000;
+}
+
+.btn-wishlist {
+    flex: 1;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #8b0000;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-wishlist.active {
+    background-color: #8b0000;
+}
+
+.specs {
+    background-color: #0f0f0f;
+    padding: 40px;
+    border-radius: 8px;
+    border-left: 5px solid #8b0000;
+}
+
+.specs h3 {
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.specs ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.specs li {
+    font-size: 1.1rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+}
+
+.specs strong {
+    color: #8b0000;
+    margin-right: 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

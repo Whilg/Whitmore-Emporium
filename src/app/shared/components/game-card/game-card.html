@@ -1,0 +1,28 @@
+<div class="card">
+    <div class="card-image">
+        <img [src]="game().imageUrl" [alt]="game().title">
+    </div>
+
+    <div class="card-content">
+        <span class="category">{{ game().category }}</span>
+        <h3>{{ game().title }}</h3>
+        <p class="description">{{ game().description }}</p>
+
+        <div class="card-footer">
+            <span class="price">R$ {{ game().price }}</span>
+            <button class="btn-details" [routerLink]="['/jogo', game().id]">
+                Ver Detalhes
+            </button>
+        </div>
+
+        <div class="game-card">
+        @if (userService.isAdmin()) {
+            <button class="btn-edit-admin" [routerLink]="['/admin']" [queryParams]="{ edit: game().id }">
+                Editar Título
+            </button>
+        }
+        </div>
+    </div>
+
+    
+</div>

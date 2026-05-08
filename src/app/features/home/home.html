@@ -1,0 +1,37 @@
+<div class="home-container">
+
+    <section class="featured-section">
+        <h2>Destaques da Temporada</h2>
+        @if (featuredGames().length > 0) {
+            <div class="slider-container">
+                <button class="arrow left" (click)="prev()">&#10094;</button>
+
+                <div class="slider-content">
+                    <app-game-card [game]="featuredGames()[currentIndex()]" class="featured-main"></app-game-card>
+                </div>
+
+                <button class="arrow right" (click)="next()">&#10095;</button>
+            </div>
+        }   @else {
+            <p style="color: #888">Nenhum destaque disponível no momento.</p>
+        }    
+    </section>
+
+    <hr>
+
+    <section class="catalog-section">
+        <h2>Catálogo Completo</h2>
+
+        <div class="games-grid">
+            @for (game of visibleGames(); track game.id) {
+                <app-game-card [game]="game"></app-game-card>
+            }
+        </div>
+
+        @if (limit() < allGames().length) {
+            <div class="actions">
+                <button class="btn-more" (click)="showMore()">Ver Mais Jogos</button>
+            </div>
+        }   
+    </section>
+</div>

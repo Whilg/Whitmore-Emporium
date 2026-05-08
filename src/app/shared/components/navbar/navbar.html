@@ -1,0 +1,38 @@
+<nav class="navbar">
+    <div class="nav-brand" routerLink="/">
+        <h1>Whitmore <span>Emporium</span></h1>
+    </div>
+
+    <div class="nav-links">
+        <a routerLink="/">Catálogo</a>
+        <a routerLink="/admin">Painel Administrativo</a>
+        <a routerLink="/carrinho" class="cart-link">
+            Carrinho
+            @if (cartService.items().length > 0) {
+                <span class="cart-badge">{{ cartService.items().length }}</span>
+            }
+        </a>
+    </div>
+
+    <div class="nav-user">
+
+        @if (authService.currentUser()) {
+            <div class="user-drop-down-container">
+                
+                <button class="user-trigger" (click)="toggleDropdown()">
+                    <img [src]="authService.currentUser()?.avatarUrl" alt="Avatar" class="nav-avatar">
+                    <span>{{ authService.currentUser()?.displayName }}</span>
+                </button>
+
+                @if (isDropdownOpen()) {
+                    <div class="dropdown-menu">
+                        <a routerLink="/perfil" (click)="isDropdownOpen.set(false)">Meu Perfil</a>
+                        <button class="btn-logout-dropdown" (click)="doLogout()">Sair da Conta</button>
+                    </div>
+                }
+            </div>
+        } @else {
+            <a routerLink="/login" class="btn-login">Entrar / Registrar</a>
+        }
+    </div>
+</nav>

@@ -1,0 +1,39 @@
+<div class="cart-container">
+    <h2>Seu Carrinho de Compras</h2>
+
+    @if (cartService.items().length === 0) {
+        <div class="empty-cart">
+            <p>Seu carrinho está vazio.</p>
+            <button routerLink="/" class="btn-secondary">Voltar ao Catálogo</button>
+        </div>
+    } @else {
+        <div class="cart-content">
+            <div class="cart-list">
+                @for (item of cartService.items(); track item.id) {
+                    <div class="cart-item">
+                        <img [src]="item.imageUrl" [alt]="item.title">
+                        <div class="item-info">
+                            <h3>{{ item.title }}</h3>
+                            <p>R$ {{ item.price }}</p>
+                        </div>
+                        <button class="btn-remove" (click)="cartService.removeFromCart(item.id)">Remover</button>
+                    </div>
+                }
+            </div>
+
+            <div class="cart-summary">
+                <h3>Reusmo do Pedido</h3>
+                <p class="total">Total: R$ {{ cartService.totalPrice() }}</p>
+
+                <div class="cart-actions">
+                    <button routerLink="/" class="btn-secondary">Continuar Comprando</button>
+                    @if (authService.currentUser()) {
+                        <button routerLink="/checkout" class="btn-primary">Finalizar Compra</button>
+                    } @else {
+                        <button routerLink="/login" class="btn-primary" style="background-color: #555;">Efetue o Login para a Compra</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

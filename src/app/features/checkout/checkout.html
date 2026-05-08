@@ -1,0 +1,63 @@
+<div class="checkout-container">
+    <div class="pay">
+        <h2>Dados de Pagamento</h2>
+
+        <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label>Nome Impresso no Cartão</label>
+                <input type="text" formControlName="printedName" placeholder="Ex: Alistair B Whitmore">
+            </div>
+
+            <div class="form-group">
+                <label>CPF do Titular</label>
+                <input type="text" formControlName="cpf" placeholder="12345678901">
+            </div>
+
+            <div class="form-group">
+                <label>Número do Cartão</label>
+                <input type="text" formControlName="cardNumber" placeholder="0000 0000 0000 0000">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Validade</label>
+                    <input type="text" formControlName="expiryDate" placeholder="MM/AA">
+                </div>
+                <div class="form-group">
+                    <label>CVC</label>
+                    <input type="text" formControlName="cvc" placeholder="123">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Opções de Parcelamento</label>
+                <select formControlName="installments">
+                    @for (parcela of availableInstallments; track parcela) {
+                        <option [value]="parcela">
+                        {{ parcela }}x de R$ {{ (cartService.totalPrice() / parcela).toFixed(2) }}
+                        {{ parcela === 1 ? ' (Sem juros)' : '' }}
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn-pay" [disabled]="paymentForm.invalid || isProcessing() || cartService.items().length === 0">
+                {{ isProcessing() ? 'Processando...' : 'Finalizar Compra Segura' }}
+            </button>
+        </form>
+    </div>
+
+    <div class="summary-section">
+        <h2>Resumo do Pedido</h2>
+        <div class="summary-items">
+            @for (item of cartService.items(); track item.id) {
+                <p>{{ item.title }} <span>R$ {{ item.price }}</span></p>
+            }
+        </div>
+        <hr>
+        <div class="summary-total">
+            <h3>Total a Pagar:</h3>
+            <h3>R$ {{ cartService.totalPrice() }}</h3>
+        </div>
+    </div>
+</div>

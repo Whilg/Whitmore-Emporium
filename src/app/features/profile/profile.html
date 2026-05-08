@@ -1,0 +1,65 @@
+<div class="profile-container">
+
+    <header class="profile-header">
+        @if (!isEditingProfile()) {
+            <div class="avatar-container">
+                <img [src]="authService.currentUser()?.avatarUrl" alt="Avatar" class="avatar-img">
+            </div>
+            <div class="user-info">
+                <h1>Boas vindas, <span>{{ authService.currentUser()?.displayName }}</span></h1>
+                <p>{{ authService.currentUser()?.email }}</p>
+            </div>
+            <div class="profile-edit">
+                <button class="btn-edit-profile" (click)="startEdit()">Editar Perfil</button>
+            </div>
+        }
+        @else {
+            <div class="edit-profile-form">
+                <h3>Atualizar Credenciais</h3>
+
+                <div class="form-group">
+                    <label>Nome de Exibição</label>
+                    <input type="text" [ngModel]="editName()" (ngModelChange)="editName.set($event)">
+                </div>
+
+                <div class="form-group">
+                    <label>URL do Retrato (Avatar)</label>
+                    <input type="text" [ngModel]="editAvatar()" (ngModelChange)="editAvatar.set($event)">
+                </div>
+
+                <div class="edit-actions">
+                    <button class="btn-save" (click)="saveProfile()">Salvar Alterações</button>
+                    <button class="btn-cancel" (click)="cancelEdit()">Cancelar</button>
+                </div>
+            </div>
+        }
+    </header>
+
+    <nav class="profile-tabs">
+        <button [class.active]="currentTab() === 'games'" (click)="currentTab.set('games')">Meus Jogos</button>
+        <button [class.active]="currentTab() === 'wishlist'" (click)="currentTab.set('wishlist')">Lista de Desejos</button>
+    </nav>
+
+    <main class="profile-content">
+
+        @if (currentTab() === 'games') {
+            <div class="games-grid">
+                @for (game of userService.purchasedGames(); track game.id) {
+                    <app-game-card [game]="game"></app-game-card>
+                } @empty {
+                    <p class="empty-state">Sua biblioteca está vazia. Explore o Empório!</p>
+                }
+            </div>
+        }
+
+        @if (currentTab() === 'wishlist') {
+            <div>
+                @for (game of userService.wishlist(); track game.id) {
+                    <app-game-card [game]="game"></app-game-card>
+                } @empty {
+                    <p class="empty-state">Sua lista de desejos está vazia.</p>
+                }
+            </div>
+        }
+    </main>
+</div>

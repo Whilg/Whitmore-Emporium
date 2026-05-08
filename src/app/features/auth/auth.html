@@ -1,0 +1,41 @@
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h2>{{ isLoginMode() ? 'Acesso ao Emporium' : 'Torna-se Membro' }}</h2>
+
+        <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+
+            @if (!isLoginMode()) {
+                <div class="form-group">
+                    <label>Nome de Tratamento</label>
+                    <input type="text" formControlName="displayName" placeholder="Como devemos chamá-lo?">
+                </div>
+            }
+
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" formControlName="email" placeholder="seu@email.com">
+            </div>
+
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" formControlName="password" placeholder="Mínimo de 6 caracteres">
+            </div>
+
+            <button type="submit" [disabled]="authForm.invalid" class="btn-primary">
+                {{ isLoginMode() ? 'Entrar' : 'Registrar' }}
+            </button>
+
+        </form>
+
+        <div class="toggle-mode">
+            <p>
+                {{ isLoginMode() ? 'Ainda não tem um convite?' : 'Já possui credenciais?' }}
+                <button type="button" class="btn-text" (click)="toggleMode()">
+                    {{ isLoginMode() ? 'Registre-se aqui' : 'Faça Login' }}
+                </button>
+            </p>
+        </div>
+
+    </div>
+</div>
